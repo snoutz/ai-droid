@@ -25,6 +25,11 @@
 -keep class com.arm.aichat.internal.* { *; }
 -keepclassmembers class com.arm.aichat.internal.InferenceEngineImpl { *; }
 
+# jlatexmath resolves its own classes/methods by name at runtime
+# (Class.forName + getDeclaredMethod, e.g. for \newcommand macros)
+-keep class org.scilab.forge.jlatexmath.** { *; }
+-keep class ru.noties.jlatexmath.** { *; }
+
 -assumenosideeffects class android.util.Log {
     public static int v(...);
     public static int d(...);

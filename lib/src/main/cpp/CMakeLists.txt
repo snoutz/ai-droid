@@ -30,7 +30,10 @@ if(DEFINED ANDROID_ABI)
     endif()
 endif()
 
-set(LLAMA_SRC ${CMAKE_CURRENT_LIST_DIR}/../../../../../../)
+# llama.cpp checkout (normally this repo lives at llama.cpp/examples/llama.android,
+# which makes this path resolve to the llama.cpp root; here it is a sibling clone)
+set(LLAMA_SRC ${CMAKE_CURRENT_LIST_DIR}/../../../../../llama.cpp)
+get_filename_component(LLAMA_SRC "${LLAMA_SRC}" ABSOLUTE)
 add_subdirectory(${LLAMA_SRC} build-llama)
 
 add_library(${CMAKE_PROJECT_NAME} SHARED
